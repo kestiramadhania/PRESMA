@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRESMA — Presensi SMK Farmasi Majenang</title>
+
+  <!-- ✅ HANYA font & CSS di sini, TIDAK ADA script -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN SCREEN
+     ══════════════════════════════════════════ -->
+<div id="login-screen" style="
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;           /* ← tambah ini */
+  overflow: hidden;        /* ← tambah ini */
+  background-image: url('foto sekolah smk farmasi majenang.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+">
+
+  <!-- lbg tetap ada tapi disembunyikan -->
+  <div class="lbg" style="display:none"><span></span><span></span><span></span></div>
+  <div class="lcard">
+    <div class="lbrand">
+      <div class="lbi">PR</div>
+      <h1>PRES<span>MA</span></h1>
+    </div>
+    <p class="lschool">Presensi SMK Farmasi Majenang</p>
+ 
+    <div class="lerr" id="lerr">Username atau password salah!</div>
+ 
+    <form id="loginForm" onsubmit="event.preventDefault(); doLogin()" autocomplete="off">
+ 
+      <!-- ── Role Dropdown ── -->
+      <div class="form-group" style="margin-bottom:16px">
+  <label for="login-role"
+    style="display:block;font-size:11px;font-weight:700;color:#6b7280;
+           margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">
+    MASUK SEBAGAI
+  </label>
+  <div style="position:relative">
+    <span id="login-role-icon"
+      style="position:absolute;left:13px;top:50%;transform:translateY(-50%);
+             font-size:16px;pointer-events:none;line-height:1;z-index:1">🧑‍🎓</span>
+    <select id="login-role" onchange="switchLoginTab(this.value)"
+      style="width:100%;padding:12px 40px 12px 44px;
+             border:1.5px solid #e5e7eb;border-radius:10px;
+             font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+             color:#374151;background:#fff;outline:none;
+             appearance:none;-webkit-appearance:none;cursor:pointer;
+             transition:border-color .2s,box-shadow .2s"
+      onfocus="this.style.borderColor='#1a56db';this.style.boxShadow='0 0 0 3px rgba(26,86,219,.1)'"
+      onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+      <option value="siswa">Siswa</option>
+      <option value="guru">Guru</option>
+      <option value="admin">Admin</option>
+    </select>
+    <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);
+                 pointer-events:none;font-size:11px;color:#9ca3af;z-index:1">▼</span>
+  </div>
+</div>
+ 
+      <!-- ── Username Field ── -->
+      <div class="form-group" style="margin-bottom:14px">
+        <label for="login-username" id="label-username"
+          style="display:block;font-size:11px;font-weight:700;color:#6b7280;
+                 margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">
+          NAMA LENGKAP 
+        </label>
+        <div style="position:relative">
+          <span id="login-icon"
+            style="position:absolute;left:13px;top:50%;transform:translateY(-50%);
+                   font-size:16px;pointer-events:none;line-height:1">🧑‍🎓</span>
+          <input type="text" id="login-username" name="username_x"
+            placeholder="Masukkan nama lengkap kamu..." required autocomplete="off"
+            style="width:100%;box-sizing:border-box;padding:12px 14px 12px 44px;
+                   border:1.5px solid #e5e7eb;border-radius:10px;
+                   font-family:'DM Sans',sans-serif;font-size:14px;color:#374151;
+                   outline:none;transition:border-color .2s,box-shadow .2s;background:#fff"
+            onfocus="this.style.borderColor='#1a56db';this.style.boxShadow='0 0 0 3px rgba(26,86,219,.1)'"
+            onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+        </div>
+      </div>
+ 
+      <!-- ── Password Field ── -->
+      <div class="form-group" style="margin-bottom:6px">
+        <label for="login-password"
+          style="display:block;font-size:11px;font-weight:700;color:#6b7280;
+                 margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">
+          PASSWORD
+        </label>
+        <div style="position:relative">
+          <span style="position:absolute;left:13px;top:50%;transform:translateY(-50%);
+                       font-size:16px;pointer-events:none;line-height:1">🔒</span>
+          <input type="password" id="login-password" name="password_x"
+            placeholder="Masukkan password..." required autocomplete="new-password"
+            style="width:100%;box-sizing:border-box;padding:12px 46px 12px 44px;
+                   border:1.5px solid #e5e7eb;border-radius:10px;
+                   font-family:'DM Sans',sans-serif;font-size:14px;color:#374151;
+                   outline:none;transition:border-color .2s,box-shadow .2s;background:#fff"
+            onfocus="this.style.borderColor='#1a56db';this.style.boxShadow='0 0 0 3px rgba(26,86,219,.1)'"
+            onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+          <button type="button" onclick="togglePwd()" tabindex="-1" id="btn-toggle-pwd"
+  style="position:absolute;right:12px;top:50%;transform:translateY(-50%);
+         background:none;border:none;cursor:pointer;
+         padding:2px;line-height:1;display:flex;align-items:center"
+  title="Tampilkan/sembunyikan password">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+</button>
+</div>
+      <div style="font-size:11px;color:#f59e0b;margin-top:6px;padding-left:2px;
+                  display:flex;align-items:center;gap:4px">
+        💡 <span id="hint-pwd-text">Password bebas, minimal 8 karakter</span>
+      </div>
+    </div>
+ 
+      <!-- ── Login Button ── -->
+      <button type="submit" class="lbtn"
+        style="width:100%;padding:13px;font-size:15px;font-weight:800;
+               border-radius:10px;border:none;cursor:pointer;
+               background:linear-gradient(135deg,#0c1a36,#1a3a6e);
+               color:#fff;font-family:'DM Sans',sans-serif;
+               display:flex;align-items:center;justify-content:center;gap:8px;
+               margin-top:18px;
+               transition:opacity .2s,transform .1s;
+               box-shadow:0 4px 18px rgba(12,26,54,.35)"
+        onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'"
+        onmousedown="this.style.transform='scale(.98)'" onmouseup="this.style.transform='scale(1)'">
+        <span id="btn-login-text">Login</span>
+      </button>
+ 
+    </form>
+ 
+    <div style="text-align:center;margin-top:14px">
+      <a href="#" onclick="showMov('m-lupa-password')"
+        style="font-size:12px;color:#1a56db;text-decoration:none;font-weight:600">
+        🔑 Lupa password?
+      </a>
+    </div>
+  </div>
+ 
+<p style="
+  position: absolute;
+  bottom: 14px;
+  left: 0; right: 0;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+  margin: 0;
+">
+  © 2026 SMK Farmasi Majenang
+</p>
+
+  <!-- Notifikasi Reset Password -->
+  <div id="notif-reset" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+       background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:9999;
+       align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:18px;width:380px;max-width:92vw;
+                overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)">
+      <div style="background:linear-gradient(135deg,#059669,#0d9f6e);padding:28px 24px;text-align:center">
+        <div style="width:64px;height:64px;background:rgba(255,255,255,.2);border-radius:50%;
+                    display:flex;align-items:center;justify-content:center;
+                    font-size:32px;margin:0 auto 12px">✅</div>
+        <div style="color:#fff;font-size:18px;font-weight:700">Permintaan Reset Dikirim!</div>
+      </div>
+      <div style="padding:22px 24px;display:flex;flex-direction:column;gap:12px">
+        <div style="background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:10px;padding:14px 16px">
+          <div style="font-size:10px;color:#059669;font-weight:700;text-transform:uppercase;
+                      margin-bottom:6px">📧 Email Tujuan</div>
+          <div id="reset-email-lbl" style="font-size:13px;font-weight:600;color:#065f46"></div>
+        </div>
+        <button onclick="tutupNotifReset()"
+          style="width:100%;background:linear-gradient(135deg,#0c1a36,#1a3a6e);color:#fff;
+                 border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;
+                 cursor:pointer">Oke, Mengerti!</button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Modal Lupa Password -->
+  <div class="mov" id="m-lupa-password" onclick="closeMov(event,'m-lupa-password')">
+    <div class="modal" style="width:420px;padding:0;overflow:hidden" onclick="event.stopPropagation()">
+      <div style="background:#0c1a36;padding:22px 24px;display:flex;
+                  align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);
+                      display:flex;align-items:center;justify-content:center;font-size:18px">🔑</div>
+          <div>
+            <div style="color:#fff;font-weight:600;font-size:15px">Lupa Password</div>
+            <div style="color:rgba(255,255,255,.45);font-size:11px">PRESMA SMK Farmasi Majenang</div>
+          </div>
+        </div>
+        <button onclick="closeMov(null,'m-lupa-password')"
+          style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);
+                 border:none;cursor:pointer;font-size:13px;color:rgba(255,255,255,.6)">✕</button>
+      </div>
+      <div style="padding:22px 24px;display:flex;flex-direction:column;gap:14px">
+        <div style="background:#eff6ff;border-radius:9px;padding:12px 14px;
+                    font-size:12px;color:#1e40af;line-height:1.6">
+          ℹ️ Isi data di bawah. Password baru akan dikirim ke Gmail Anda.
+        </div>
+        <div>
+          <div style="font-size:11px;color:#6b7280;font-weight:700;text-transform:uppercase;
+                      letter-spacing:.4px;margin-bottom:6px">Nama Lengkap</div>
+          <input type="text" id="lupa-nama" placeholder="Masukkan nama lengkap" autocomplete="off"
+            style="width:100%;box-sizing:border-box;border:1.5px solid #e5e7eb;
+                   border-radius:8px;padding:10px 12px;font-size:13px;outline:none">
+        </div>
+        <div>
+          <div style="font-size:11px;color:#6b7280;font-weight:700;text-transform:uppercase;
+                      letter-spacing:.4px;margin-bottom:6px">NIS / NIPY / Username</div>
+          <input type="text" id="lupa-nis" placeholder="Masukkan NIS / NIPY / username" autocomplete="off"
+            style="width:100%;box-sizing:border-box;border:1.5px solid #e5e7eb;
+                   border-radius:8px;padding:10px 12px;font-size:13px;outline:none">
+        </div>
+        <div>
+          <div style="font-size:11px;color:#6b7280;font-weight:700;text-transform:uppercase;
+                      letter-spacing:.4px;margin-bottom:6px">Alamat Gmail</div>
+          <input type="email" id="lupa-email" placeholder="contoh@gmail.com" autocomplete="off" 
+            style="width:100%;box-sizing:border-box;border:1.5px solid #e5e7eb;
+                   border-radius:8px;padding:10px 12px;font-size:13px;outline:none">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn bo" style="flex:1;justify-content:center"
+            onclick="closeMov(null,'m-lupa-password')">Batal</button>
+          <button class="btn bp" id="btn-kirim-reset" style="flex:2;justify-content:center"
+            onclick="kirimResetPassword()">📧 Kirim Permintaan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP — ADMIN / GURU
+     ══════════════════════════════════════════ -->
+<div id="app" style="display:none">
+  <!-- Sidebar Admin -->
+  <aside class="sidebar" id="sidebar-admin">
+    <div class="sbb">
+      <div class="sbb-i">
+        <div class="sbi">PR</div>
+        <div class="sbt"><h2>PRES<span>MA</span></h2><p>SMK Farmasi Majenang</p></div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sbl">Utama</div>
+      <div class="nb" onclick="showPage('dashboard',this);closeSidebar()"><span class="ni">🏠</span>Dashboard</div>
+      <div class="nb" onclick="showPage('jadwal',this);closeSidebar()"><span class="ni">📅</span>Jadwal Pelajaran</div>
+      <div class="nb" onclick="showPage('sesi',this);closeSidebar()"><span class="ni">🔲</span>Buka Sesi &amp; QR Code<span class="nbg">QR</span></div>
+      <div class="nb" onclick="showPage('rekap',this);closeSidebar()"><span class="ni">📊</span>Rekap Kehadiran</div>
+      <div class="nb" onclick="showPage('laporan',this);closeSidebar()"><span class="ni">📄</span>Laporan</div>
+      <div class="sbl">Data Master</div>
+      <div class="nb" onclick="showPage('siswa',this);closeSidebar()"><span class="ni">👥</span>Data Siswa</div>
+      <div class="nb" onclick="showPage('kelas',this);closeSidebar()"><span class="ni">🏫</span>Data Kelas</div>
+      <div class="nb" onclick="showPage('guru',this);closeSidebar()"><span class="ni">👩‍🏫</span>Data Guru</div>
+      <div class="nb" onclick="showPage('mapel',this);closeSidebar()"><span class="ni">📚</span>Mata Pelajaran</div>
+      <div class="sbl">Sistem</div>
+      <div class="nb" onclick="showPage('setting',this);closeSidebar()"><span class="ni">⚙️</span>Pengaturan</div>
+    </nav>
+    <div class="sb-user">
+      <div class="sb-ui">
+        <div class="sb-av" id="sb-av">A</div>
+        <div class="sb-in"><h4 id="sb-name">Admin</h4><p id="sb-role">Administrator</p></div>
+        <button class="sb-lo" onclick="doLogout()">⏻</button>
+      </div>
+    </div>
+  </aside>
+  <!-- Overlay Admin (mobile) -->
+  <div class="sb-overlay" id="overlay-admin" onclick="closeSidebar()"></div>
+
+  <main class="main" id="main-admin">
+    <div class="topbar">
+      <button class="ham-btn" onclick="toggleSidebar('sidebar-admin','overlay-admin')">☰</button>
+      <div style="flex:1">
+        <div class="tbt" id="tb-title">Dashboard <span id="tb-greeting">Selamat datang 👋</span></div>
+        <div class="tbd" id="tb-date"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="text-align:right">
+          <div id="jam-realtime" style="font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--gray-800);letter-spacing:1px;font-variant-numeric:tabular-nums">00:00:00</div>
+          <div style="font-size:10px;color:var(--gray-400)">WIB</div>
+        </div>
+        <button class="btn bp" onclick="showPage('sesi',null)">+ Buka Sesi QR</button>
+      </div>
+    </div>
+
+    <!-- ══ DASHBOARD ADMIN ══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="sg" style="margin-bottom:12px">
+        <div class="sc"><div class="sa" style="background:var(--primary)"></div><div class="si" style="background:var(--primary-light)">🧑‍🎓</div><div class="sl">Total Siswa</div><div class="sv" id="dash-total-siswa">—</div><div class="ss" style="color:var(--gray-400)">Terdaftar</div></div>
+        <div class="sc"><div class="sa" style="background:var(--green)"></div><div class="si" style="background:var(--green-light)">✅</div><div class="sl">Hadir Hari Ini</div><div class="sv" id="dash-hadir">—</div><div class="ss" id="dash-hadir-pct" style="color:var(--green)">—%</div></div>
+        <div class="sc"><div class="sa" style="background:var(--warning)"></div><div class="si" style="background:#fef3c7">📝</div><div class="sl">Izin / Sakit</div><div class="sv" id="dash-izin">—</div><div class="ss" style="color:var(--gray-400)">hari ini</div></div>
+        <div class="sc"><div class="sa" style="background:var(--danger)"></div><div class="si" style="background:#fee2e2">🚫</div><div class="sl">Alpa</div><div class="sv" id="dash-alpa">—</div><div class="ss" style="color:var(--danger)">tanpa keterangan</div></div>
+      </div>
+      <div style="background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;border:1px solid var(--gray-100)">
+        <div style="font-size:12px;font-weight:600;color:var(--gray-600);white-space:nowrap">Progres presensi hari ini</div>
+        <div style="flex:1;background:var(--gray-100);border-radius:99px;height:10px;overflow:hidden">
+          <div id="dash-progress-bar" style="height:100%;background:linear-gradient(90deg,var(--green),#059669);border-radius:99px;width:0%;transition:width 1.5s ease"></div>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--green);white-space:nowrap" id="dash-progress-label">— / — (—%)</div>
+      </div>
+      <!-- Shortcut Cards — dengan badge angka real -->
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+
+  <div onclick="showPage('sesi',null)" style="background:#fff;border-radius:var(--r);
+    box-shadow:var(--sh);padding:12px 14px;cursor:pointer;display:flex;
+    align-items:center;gap:10px;transition:all 0.2s;border:1.5px solid transparent"
+    onmouseover="this.style.borderColor='var(--green)'"
+    onmouseout="this.style.borderColor='transparent'">
+    <div style="width:36px;height:36px;border-radius:9px;background:var(--green-light);
+      display:flex;align-items:center;justify-content:center;font-size:18px">🔲</div>
+    <div>
+      <div style="font-size:12px;font-weight:700">Sesi Aktif</div>
+      <div id="dash-shortcut-sesi" style="font-size:11px;color:var(--gray-400)">
+        Generate QR baru
+      </div>
+    </div>
+  </div>
+
+  <div onclick="showPage('rekap',null)" style="background:#fff;border-radius:var(--r);
+    box-shadow:var(--sh);padding:12px 14px;cursor:pointer;display:flex;
+    align-items:center;gap:10px;transition:all 0.2s;border:1.5px solid transparent"
+    onmouseover="this.style.borderColor='#7c3aed'"
+    onmouseout="this.style.borderColor='transparent'">
+    <div style="width:36px;height:36px;border-radius:9px;background:#ede9fe;
+      display:flex;align-items:center;justify-content:center;font-size:18px">📊</div>
+    <div>
+      <div style="font-size:12px;font-weight:700">Rekap Kehadiran</div>
+      <div id="dash-shortcut-rekap" style="font-size:11px;color:var(--gray-400)">
+        Analisis semua siswa
+      </div>
+    </div>
+  </div>
+
+  <div onclick="showPage('rekap',null)" style="background:#fff;border-radius:var(--r);
+    box-shadow:var(--sh);padding:12px 14px;cursor:pointer;display:flex;
+    align-items:center;gap:10px;transition:all 0.2s;border:1.5px solid transparent"
+    onmouseover="this.style.borderColor='var(--danger)'"
+    onmouseout="this.style.borderColor='transparent'">
+    <div style="width:36px;height:36px;border-radius:9px;background:#fee2e2;
+      display:flex;align-items:center;justify-content:center;font-size:18px">🚫</div>
+    <div>
+      <div style="font-size:12px;font-weight:700">Belum Hadir</div>
+      <div id="dash-shortcut-alpa" style="font-size:11px;color:var(--danger)">
+        — siswa alpa/izin
+      </div>
+    </div>
+  </div>
+
+</div>
+      <div class="g2">
+        <div class="card"><div class="ch"><div><div class="ct">Kehadiran Minggu Ini</div><div class="cs">Senin s/d Sabtu</div></div></div><div class="cb"><div id="chart-bars" class="cbars" style="margin-bottom:10px;height:90px"></div></div></div>
+        <div class="card">
+    <div class="ch">
+      <div>
+        <div class="ct">Aktivitas Presensi Terbaru</div>
+        <div class="cs">Real-time dari database</div></div></div>
+      <div class="cb" id="dash-act" style="padding:4px 0"></div>
+    </div>
+  </div>
+</div>
+
+    <!-- ══ HALAMAN JADWAL ══ -->
+    <div class="page" id="page-jadwal">
+      <div class="tabs" id="jadwal-tabs">
+        <button class="tab-btn active" onclick="showJadwal('Senin',this)">Senin</button>
+        <button class="tab-btn" onclick="showJadwal('Selasa',this)">Selasa</button>
+        <button class="tab-btn" onclick="showJadwal('Rabu',this)">Rabu</button>
+        <button class="tab-btn" onclick="showJadwal('Kamis',this)">Kamis</button>
+        <button class="tab-btn" onclick="showJadwal('Jum\'at',this)">Jum'at</button>
+        <button class="tab-btn" onclick="showJadwal('Sabtu',this)">Sabtu</button>
+      </div>
+      <div class="card"><div class="ch"><div><div class="ct" id="jadwal-title">Senin — X Farmasi A</div><div class="cs">Klik mapel → buka sesi QR</div></div><button class="btn bp bsm" onclick="showModal('modal-jadwal')">+ Tambah</button></div><div class="cb" id="jadwal-list" style="padding-top:9px"></div></div>
+    </div>
+
+    <!-- ══ HALAMAN SESI & QR ══ -->
+    <div class="page" id="page-sesi">
+      <div class="g2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="ch"><div><div class="ct">Buka Sesi Presensi</div><div class="cs">Generate QR Code per mata pelajaran</div></div><span id="qr-status" class="badge bgr">Belum aktif</span></div>
+            <div class="cb">
+              <div class="fg"><label>Hari</label><select id="sesi-hari" onchange="updateSesiMapel()"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jum'at</option><option>Sabtu</option></select></div>
+              <div class="fg">
+  <label>Mata Pelajaran</label>
+  <select id="sesi-mapel">
+    <option value="">Memuat...</option>
+  </select>
+</div>
+              <div class="fg"><label>Durasi QR (menit)</label><select id="sesi-durasi"><option value="5">5 menit</option><option value="10">10 menit</option><option value="15">15 menit</option><option value="30">30 menit</option><option value="60">60 menit</option></select></div>
+              <div class="fg"><label>Ukuran QR</label><select id="qr-size"><option value="200">Kecil (200px)</option><option value="240" selected>Sedang (240px)</option><option value="300">Besar (300px)</option></select></div>
+              <div class="fg"><label>Warna QR</label><div class="ccs" id="colors"><div class="cc sel" data-c="#0c1a36" style="background:#0c1a36" onclick="pickColor(this)"></div><div class="cc" data-c="#1a56db" style="background:#1a56db" onclick="pickColor(this)"></div><div class="cc" data-c="#0d9f6e" style="background:#0d9f6e" onclick="pickColor(this)"></div><div class="cc" data-c="#7c3aed" style="background:#7c3aed" onclick="pickColor(this)"></div><div class="cc" data-c="#dc2626" style="background:#dc2626" onclick="pickColor(this)"></div><div class="cc" data-c="#000000" style="background:#000000" onclick="pickColor(this)"></div></div></div>
+              <button class="btn bg2" style="width:100%;justify-content:center" onclick="bukaQR()">🔲 Generate QR Code</button>
+            </div>
+          </div>
+          <div class="card"><div class="ch"><div class="ct">Sesi Aktif</div><div class="cs" id="sesi-count">0 sesi</div></div><div class="cb" id="sesi-aktif" style="padding-top:8px"><div style="text-align:center;padding:20px;color:var(--gray-400);font-size:13px">Belum ada sesi aktif</div></div></div>
+        </div>
+        <div class="card" style="position:sticky;top:70px">
+          <div class="ch"><div class="ct">QR Code Sesi</div></div>
+          <div class="cb">
+            <div id="qr-empty" style="text-align:center;padding:40px 20px">
+              <div style="width:100px;height:100px;margin:0 auto 14px;background:var(--gray-100);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px">🔲</div>
+              <p style="font-size:14px;font-weight:600;color:var(--gray-400)">QR belum digenerate</p>
+              <p style="font-size:12px;color:var(--gray-400);margin-top:4px">Pilih mata pelajaran & klik Generate</p>
+            </div>
+            <div id="qr-result" style="display:none">
+              <div class="qr-card">
+                <div style="font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">SMK Farmasi Majenang</div>
+                <div style="font-size:14px;color:rgba(255,255,255,.8);font-weight:600;margin-bottom:2px" id="qr-mapel-lbl">—</div>
+                <div style="font-size:12px;color:rgba(255,255,255,.5)" id="qr-sesi-lbl">—</div>
+                <div class="qr-box"><div class="qc tl"></div><div class="qc tr"></div><div class="qc bl"></div><div class="qc br"></div><canvas id="qr-canvas"></canvas></div>
+                <div style="font-size:12px;color:rgba(255,255,255,.55);margin-bottom:8px" id="qr-guru-lbl">—</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid rgba(255,255,255,.1)">
+                  <div style="font-size:10px;color:rgba(255,255,255,.38)" id="qr-valid-lbl">—</div>
+                  <div style="background:linear-gradient(135deg,var(--green),#059669);padding:3px 9px;border-radius:20px;font-size:9px;color:#fff;font-weight:700">✓ AKTIF</div>
+                </div>
+              </div>
+              <div style="background:var(--gray-50);border-radius:9px;padding:11px;margin-top:11px;text-align:center;border:1px solid var(--gray-200)">
+                <div style="font-size:10px;color:var(--gray-400);font-weight:700;margin-bottom:3px">QR EXPIRED DALAM</div>
+                <div id="qr-countdown" style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--gray-800)">05:00</div>
+              </div>
+              <div style="display:flex;gap:7px;margin-top:11px">
+                <button class="btn bp bsm" style="flex:1;justify-content:center" onclick="downloadQR()">📥 Unduh</button>
+                <button class="btn bo bsm" style="flex:1;justify-content:center" onclick="printQR()">🖨️ Cetak</button>
+                <button class="btn bo bsm" style="flex:1;justify-content:center" onclick="tutupQR()">⏹ Tutup</button>
+              </div>
+              <div style="margin-top:10px;background:var(--gray-50);border-radius:8px;padding:9px">
+                <div style="font-size:10px;color:var(--gray-400);font-weight:700;margin-bottom:3px">TOKEN SESI:</div>
+                <code id="qr-data-lbl" style="font-size:10px;color:var(--gray-600);word-break:break-all;line-height:1.5"></code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REKAP KEHADIRAN ══ -->
+    <div class="page" id="page-rekap">
+      <div class="card" style="margin-bottom:14px">
+        <div class="cb" style="padding:14px 16px">
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end">
+            <div class="fg" style="margin:0;min-width:140px"><label>Kelas</label><select id="rekap-kelas" style="border:1.5px solid var(--gray-200);border-radius:8px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:100%"><option>X Farmasi A</option><option>XI Farmasi A</option></select></div>
+            <div class="fg" style="margin:0;min-width:160px"><label>Mata Pelajaran</label><select id="rekap-mapel" style="border:1.5px solid var(--gray-200);border-radius:8px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:100%"><option value="">Semua Mapel</option><option value="MTK">Matematika</option><option value="PKN">PKN</option><option value="DDK">Dasar-Dasar Kefarmasian</option></select></div>
+            <div class="fg" style="margin:0; min-width:200px; flex-shrink:0"><label>Bulan</label><input type="month" id="rekap-bulan" style="border:1.5px solid var(--gray-200);border-radius:8px;padding:8px 12px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none"></div>
+            <button class="btn bp" onclick="tampilkanRekap()">🔍 Tampilkan</button>
+            <button class="btn bo" onclick="exportRekap()">📥 Export</button>
+          </div>
+        </div>
+      </div>
+      <div id="rekap-hasil" style="display:none">
+        <div class="sg" style="margin-bottom:14px" id="rekap-stats"></div>
+        <div class="card"><div class="ch"><div><div class="ct">Rekap Per Siswa</div><div class="cs" id="rekap-tabel-label">—</div></div><div class="sbar" style="margin:0;width:220px"><span style="color:var(--gray-400);font-size:12px">🔍</span><input type="text" placeholder="Cari siswa..." oninput="filterRekap(this.value)"></div></div><div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th>NIS</th><th>Hadir</th><th>Izin</th><th>Sakit</th><th>Alpa</th><th>%</th><th>Grafik</th><th>Status</th></tr></thead><tbody id="rekap-tbody"></tbody></table></div></div>
+      </div>
+      <div id="rekap-empty" style="text-align:center;padding:60px 20px"><div style="font-size:64px;margin-bottom:16px">📊</div><div style="font-size:16px;font-weight:700;color:var(--gray-600);margin-bottom:6px">Pilih filter dan klik Tampilkan</div></div>
+    </div>
+
+    <!-- ══ LAPORAN ══ -->
+    <div class="page" id="page-laporan">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div class="card" style="cursor:pointer" onclick="bukaLaporan('harian')"><div class="cb" style="text-align:center;padding:26px 18px"><div style="font-size:40px;margin-bottom:9px">📅</div><h3 style="font-size:14px;font-weight:700;margin-bottom:4px">Laporan Harian</h3><p style="font-size:12px;color:var(--gray-400);margin-bottom:12px">Rekap per hari per mapel</p><button class="btn bp" style="width:100%">Buka</button></div></div>
+        <div class="card" style="cursor:pointer" onclick="bukaLaporan('mingguan')"><div class="cb" style="text-align:center;padding:26px 18px"><div style="font-size:40px;margin-bottom:9px">📊</div><h3 style="font-size:14px;font-weight:700;margin-bottom:4px">Laporan Mingguan</h3><p style="font-size:12px;color:var(--gray-400);margin-bottom:12px">Analisis per minggu</p><button class="btn bp" style="width:100%">Buka</button></div></div>
+        <div class="card" style="cursor:pointer" onclick="bukaLaporan('bulanan')"><div class="cb" style="text-align:center;padding:26px 18px"><div style="font-size:40px;margin-bottom:9px">📈</div><h3 style="font-size:14px;font-weight:700;margin-bottom:4px">Laporan Bulanan</h3><p style="font-size:12px;color:var(--gray-400);margin-bottom:12px">Rekap lengkap bulanan</p><button class="btn bp" style="width:100%">Buka</button></div></div>
+      </div>
+    </div>
+
+    <!-- ══ DATA SISWA ══ -->
+    <div class="page" id="page-siswa">
+      <div class="sbar"><span style="color:var(--gray-400);font-size:12px">🔍</span><input type="text" placeholder="Cari nama atau NIS..." oninput="filterSiswa(this.value)"></div>
+      <div class="card"><div class="ch"><div><div class="ct">Data Siswa</div><div class="cs" id="siswa-sub-title">—</div></div><button class="btn bp bsm" onclick="showModal('m-siswa')">+ Tambah</button></div><div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th>NIS</th><th>L/P</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="siswa-tbody"></tbody></table></div></div>
+    </div>
+
+    <!-- ══ DATA KELAS ══ -->
+    <div class="page" id="page-kelas">
+      <div class="card"><div class="ch"><div class="ct">Data Kelas</div></div><div class="tw"><table><thead><tr><th>No</th><th>Kelas</th><th>Wali Kelas</th><th>Siswa</th><th>T.A</th><th>Aksi</th></tr></thead><tbody><tr><td>1</td><td><strong>X Farmasi A</strong></td><td>Rina Sari, S.Farm</td><td><span class="badge bbl">36</span></td><td>2024/2025</td><td><button class="btn bo bxs" onclick="showPage('siswa',null)">👥</button></td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- ══ DATA GURU ══ -->
+    <div class="page" id="page-guru">
+      <div class="card"><div class="ch"><div class="ct">Data Guru</div><button class="btn bp bsm" onclick="showModal('m-guru')">+ Tambah</button></div><div class="tw"><table><thead><tr><th>No</th><th>Nama Guru</th><th>NIP</th><th>Jabatan</th><th>Aksi</th></tr></thead><tbody id="guru-tbody"></tbody></table></div></div>
+    </div>
+
+    <!-- ══ MATA PELAJARAN ══ -->
+    <div class="page" id="page-mapel">
+      <div class="card"><div class="ch"><div class="ct">Mata Pelajaran</div><button class="btn bp bsm" onclick="showModal('m-mapel')">+ Tambah</button></div><div class="tw"><table><thead><tr><th>No</th><th>Nama Mapel</th><th>Kode</th><th>Guru</th><th>SKS</th><th>Aksi</th></tr></thead><tbody id="mapel-tbody"></tbody></table></div></div>
+    </div>
+
+    <!-- ══ PENGATURAN ══ -->
+    <div class="page" id="page-setting">
+      <div class="g2">
+        <div class="card"><div class="ch"><div class="ct">Pengaturan Umum</div></div><div class="cb"><div class="fg"><label>Nama Sekolah</label><input type="text" value="SMK Farmasi Majenang"></div><div class="fg"><label>Durasi QR Default (menit)</label><input type="number" value="5" min="1" max="60"></div><button class="btn bp" onclick="showNotif('✅ Pengaturan disimpan!')">Simpan</button></div></div>
+        <div class="card"><div class="ch"><div class="ct">Akun &amp; Keamanan</div></div><div class="cb"><div class="fg"><label>Nama Pengguna</label><input type="text" id="setting-nama" value="Admin PRESMA"></div><div class="fg"><label>Password Baru</label><input type="password" placeholder="Kosongkan jika tidak diubah"></div><div class="fg"><label>Konfirmasi</label><input type="password" placeholder="Ulangi password baru"></div><button class="btn bp" onclick="showNotif('✅ Akun berhasil diperbarui!')">Perbarui</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP SISWA — UI Khusus Siswa
+     ══════════════════════════════════════════ -->
+<div id="app-siswa" style="display:none">
+
+  <!-- Sidebar Siswa -->
+  <aside class="sidebar" id="sidebar-siswa">
+    <div class="sbb">
+      <div class="sbb-i">
+        <div class="sbi">PR</div>
+        <div class="sbt"><h2>PRES<span>MA</span></h2><p>SMK Farmasi Majenang</p></div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="nb active" onclick="showSiswaPage('s-dashboard',this);closeSidebar()"><span class="ni">🏠</span>Dashboard</div>
+      <div class="nb" onclick="showSiswaPage('s-scan',this);closeSidebar()"><span class="ni">📷</span>Scan Presensi<span class="nbg">QR</span></div>
+      <div class="nb" onclick="showSiswaPage('s-rekap',this);closeSidebar()"><span class="ni">📊</span>Riwayat Presensi</div>
+    </nav>
+    <div class="sb-user">
+      <div class="sb-ui">
+        <div class="sb-av" id="s-sb-av">S</div>
+        <div class="sb-in"><h4 id="s-sb-name">Siswa</h4><p id="s-sb-nis">NIS: —</p></div>
+        <button class="sb-lo" onclick="doLogout()">⏻</button>
+      </div>
+    </div>
+  </aside>
+  <!-- Overlay Siswa (mobile) -->
+  <div class="sb-overlay" id="overlay-siswa" onclick="closeSidebar()"></div>
+
+  <!-- Main Siswa -->
+  <main class="main" id="main-siswa" style="margin-left:240px;width:calc(100% - 240px);min-height:100vh;display:flex;flex-direction:column;">
+    <div class="topbar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;">
+      <button class="ham-btn" onclick="toggleSidebar('sidebar-siswa','overlay-siswa')">☰</button>
+      <div style="flex:1;min-width:0;">
+        <div class="tbt" id="s-tb-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"> Dashboard <span id="s-tb-greeting">Halo! 👋</span></div>
+        <div class="tbd" id="s-tb-date"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="text-align:right">
+          <div id="s-jam-realtime" style="font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--gray-800);letter-spacing:1px;font-variant-numeric:tabular-nums">00:00:00</div>
+          <div style="font-size:10px;color:var(--gray-400)">WIB</div>
+        </div>
+        <button class="btn bp" onclick="showSiswaPage('s-scan',null)">📷 Scan Presensi</button>
+      </div>
+    </div>
+
+    <!-- ══ DASHBOARD SISWA ══ -->
+    <div class="page active" id="page-s-dashboard">
+      <div class="siswa-info-card">
+        <div class="siswa-avatar" id="s-avatar">S</div>
+        <div style="flex:1">
+          <div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px">Siswa Aktif</div>
+          <div style="font-size:18px;font-weight:800;font-family:'Space Grotesk',sans-serif" id="s-nama-display">—</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:3px">NIS: <span id="s-nis-display">—</span> &nbsp;·&nbsp; <span id="s-kelas-display">—</span></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-bottom:3px">Kehadiran Bulan Ini</div>
+          <div style="font-size:28px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:#34d399" id="s-pct-hadir">—%</div>
+        </div>
+      </div>
+
+      <div class="sg" style="margin-bottom:14px">
+        <div class="sc"><div class="sa" style="background:var(--green)"></div><div class="si" style="background:var(--green-light)">✅</div><div class="sl">Hadir</div><div class="sv" id="s-stat-hadir">—</div><div class="ss" id="s-stat-hadir-label" style="color:var(--green)">bulan ini</div></div>
+        <div class="sc"><div class="sa" style="background:var(--warning)"></div><div class="si" style="background:#fef3c7">📝</div><div class="sl">Izin</div><div class="sv" id="s-stat-izin">—</div><div class="ss" style="color:var(--gray-400)">bulan ini</div></div>
+        <div class="sc"><div class="sa" style="background:#60a5fa"></div><div class="si" style="background:#dbeafe">🤒</div><div class="sl">Sakit</div><div class="sv" id="s-stat-sakit">—</div><div class="ss" style="color:var(--gray-400)">bulan ini</div></div>
+        <div class="sc"><div class="sa" style="background:var(--danger)"></div><div class="si" style="background:#fee2e2">🚫</div><div class="sl">Alpa</div><div class="sv" id="s-stat-alpa">—</div><div class="ss" id="s-stat-alpa-label" style="color:var(--gray-400)">bulan ini</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+  <div class="ch">
+  <div>
+    <div class="ct">📷 Jadwal & Presensi Hari Ini</div>
+    <div class="cs" id="s-jadwal-count">Memuat jadwal...</div>
+  </div>
+</div>
+  <div class="cb" style="padding-top:8px">
+    <!-- Jadwal hari ini -->
+    <div id="s-jadwal-hari-ini" style="margin-bottom:14px">
+      <div style="font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;
+                  letter-spacing:.5px;margin-bottom:8px">📅 Jadwal Hari Ini</div>
+      <div id="s-jadwal-list">
+        <div style="text-align:center;padding:12px;color:var(--gray-400);font-size:12px">Memuat jadwal...</div>
+      </div>
+    </div>
+    <!-- Notifikasi belum presensi -->
+    <div id="s-notif-belum-scan" style="display:none;background:#fef3c7;border:1px solid #fcd34d;
+         border-radius:9px;padding:10px 14px;margin-bottom:10px">
+      <div style="font-size:12px;color:#92400e;font-weight:600">
+        ⚠️ Kamu belum melakukan presensi hari ini. Segera scan QR dari guru!
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="card">
+        <div class="ch"><div><div class="ct">Riwayat Presensi Terbaru</div><div class="cs">7 hari terakhir</div></div></div>
+        <div class="cb" id="s-riwayat-list" style="padding-top:4px">
+          <div style="text-align:center;padding:20px;color:var(--gray-400)">Memuat data...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SCAN PRESENSI SISWA ══ -->
+    <div class="page" id="page-s-scan">
+      <div class="g2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="ch">
+              <div><div class="ct">📷 Scan QR Presensi</div><div class="cs">Arahkan kamera ke QR Code guru</div></div>
+              <span class="badge bgr" id="s-cam-badge">Kamera Mati</span>
+            </div>
+            <div class="cb">
+              <div class="scan-wrap" id="s-scan-wrap">
+                <video id="s-cam-video" autoplay playsinline muted></video>
+                <canvas id="s-cam-canvas" style="display:none"></canvas>
+                <div class="scan-ov">
+                  <div class="sf">
+                    <div class="sfc tl"></div><div class="sfc tr"></div>
+                    <div class="sfc bl"></div><div class="sfc br"></div>
+                    <div class="sline" id="s-sline" style="display:none"></div>
+                  </div>
+                </div>
+                <div class="cam-off" id="s-cam-off">
+                  <span>📷</span>
+                  <span>Kamera belum aktif</span>
+                  <span style="font-size:11px;opacity:.5">Klik tombol di bawah untuk memulai</span>
+                </div>
+              </div>
+              <div style="margin-top:11px">
+                <button class="btn bg2" id="s-cam-btn" style="width:100%;justify-content:center;font-size:14px;padding:10px" onclick="toggleSiswaCam()">📷 Aktifkan Kamera</button>
+              </div>
+            </div>
+          </div>
+        </div>  
+
+          <div class="card">
+            <div class="ch"><div class="ct">Hasil Scan</div></div>
+            <div class="cb" id="s-scan-result">
+              <div style="text-align:center;padding:16px;color:var(--gray-400);font-size:13px">Belum ada scan</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="ch"><div class="ct">📋 Cara Scan Presensi</div></div>
+            <div class="cb" style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">1</div>
+                <div><div style="font-size:12px;font-weight:700;margin-bottom:2px">Klik Aktifkan Kamera</div><div style="font-size:11px;color:var(--gray-500)">Izinkan akses kamera saat diminta browser</div></div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">2</div>
+                <div><div style="font-size:12px;font-weight:700;margin-bottom:2px">Arahkan ke QR Code</div><div style="font-size:11px;color:var(--gray-500)">Scan QR yang ditampilkan guru di papan/layar</div></div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <div style="width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">3</div>
+                <div><div style="font-size:12px;font-weight:700;margin-bottom:2px">Presensi Tercatat!</div><div style="font-size:11px;color:var(--gray-500)">Muncul konfirmasi hijau → kehadiran tersimpan otomatis</div></div>
+              </div>
+              <div style="background:#fef3c7;border-radius:9px;padding:11px;border:1px solid #fcd34d;margin-top:4px">
+                <div style="font-size:11px;color:#92400e;font-weight:700;margin-bottom:3px">⚠️ Perhatian</div>
+                <div style="font-size:11px;color:#92400e;line-height:1.6">Setiap siswa hanya bisa presensi 1x per mapel per hari. Kamera butuh koneksi HTTPS.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="ch"><div><div class="ct">Presensi Hari Ini</div><div class="cs" id="s-today-date">—</div></div></div>
+            <div class="cb" id="s-today-list">
+              <div style="text-align:center;padding:16px;color:var(--gray-400);font-size:12px">Memuat...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>  
+
+  <!-- ══ RIWAYAT PRESENSI SISWA ══ -->
+<div class="page" id="page-s-rekap">
+
+  <!-- Filter Card -->
+  <div class="card" id="s-rekap-filter-section" 
+       style="margin-bottom:14px; border:1.5px solid var(--gray-200);">
+    <div class="ch" style="background:var(--gray-50); border-radius:12px 12px 0 0;">
+      <div>
+        <div class="ct">🔍 Filter Riwayat</div>
+        <div class="cs">Pilih bulan lalu klik Tampilkan</div>
+      </div>
+    </div>
+    <div style="padding:16px;">
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:11px; font-weight:700; color:var(--gray-500);
+                        text-transform:uppercase; letter-spacing:.4px;">Bulan</label>
+          <input type="month"
+id="s-rekap-bulan"
+style="
+display:block;
+min-width:220px;
+width:100%;
+max-width:260px;
+height:42px; padding:0 12px;
+                   border:1.5px solid var(--gray-200); border-radius:8px;
+                   font-family:'DM Sans',sans-serif; font-size:13px;
+                   color:var(--gray-800); background:#fff; outline:none;
+                   box-sizing:border-box; cursor:pointer;">
+        </div>
+        <button class="btn bp" onclick="loadSiswaRekap()"
+          style="height:42px; padding:0 24px; border-radius:8px;
+                 font-size:13px; font-weight:700; white-space:nowrap; flex-shrink:0;">
+          🔍 Tampilkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hasil -->
+  <div id="s-rekap-hasil" style="display:none">
+    <div class="card">
+      <div class="ch">
+        <div>
+          <div class="ct">Riwayat Kehadiran Saya</div>
+          <div class="cs" id="s-rekap-label">—</div>
+        </div>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Mata Pelajaran</th>
+              <th>Status</th>
+              <th>Waktu Scan</th>
+            </tr>
+          </thead>
+          <tbody id="s-rekap-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div id="s-rekap-empty" style="text-align:center; padding:80px 20px; background:#fff;
+       border-radius:var(--r); box-shadow:var(--sh); border:1px solid var(--gray-100);">
+    <div style="font-size:64px; margin-bottom:16px;">📊</div>
+    <div style="font-size:16px; font-weight:700; color:var(--gray-600); margin-bottom:6px;">
+      Pilih bulan dan klik Tampilkan
+    </div>
+    <div style="font-size:13px; color:var(--gray-400);">
+      Riwayat kehadiran kamu akan muncul di sini
+    </div>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- ══ Overlay Sukses Scan ══ -->
+<div class="scan-success-overlay" id="scan-success-overlay" style="display:none">
+  <div class="scan-success-box">
+    <div style="width:80px;height:80px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px">✅</div>
+    <h3 style="font-size:20px;font-weight:800;font-family:'Space Grotesk',sans-serif;margin-bottom:6px" id="overlay-nama">—</h3>
+    <p style="font-size:13px;color:var(--gray-500);margin-bottom:4px" id="overlay-mapel">—</p>
+    <p style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:18px" id="overlay-waktu">—</p>
+    <div style="background:#dcfce7;border-radius:10px;padding:10px 14px;margin-bottom:18px;border:1px solid #6ee7b7">
+      <div style="font-size:12px;color:#065f46;font-weight:600">🎉 Presensi berhasil dicatat!</div>
+    </div>
+    <button onclick="tutupSuksesScan()" style="width:100%;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">Tutup</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODALS ADMIN
+     ══════════════════════════════════════════ -->
+<div class="mov" id="m-siswa" onclick="closeMov(event,'m-siswa')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">👥 Tambah Siswa</div><button class="mc" onclick="closeMov(null,'m-siswa')">✕</button></div>
+    <div class="frow"><div class="fg"><label>Nama</label><input type="text" id="add-siswa-nama" placeholder="Nama lengkap siswa..."></div><div class="fg"><label>NIS</label><input type="text" id="add-siswa-nis" placeholder="Nomor Induk Siswa"></div></div>
+    <div class="frow"><div class="fg"><label>Jenis Kelamin</label><select id="add-siswa-jk"><option value="P">Perempuan</option><option value="L">Laki-laki</option></select></div><div class="fg"><label>Kelas</label><select><option>X Farmasi A</option></select></div></div>
+    <div class="fg">
+  <label>Email Pribadi (Gmail)</label>
+  <input type="email" id="add-siswa-email" 
+    placeholder="contoh@gmail.com" autocomplete="off">
+</div>
+<div style="background:#eff6ff;border-radius:8px;padding:10px 12px;
+            font-size:11px;color:#1e40af;margin-bottom:12px">
+  💡 Email ini digunakan jika siswa lupa password. Harus Gmail (@gmail.com).
+</div>
+    <div style="background:#eff6ff;border-radius:8px;padding:10px 12px;font-size:11px;color:#1e40af;margin-bottom:12px">💡 Username & password login siswa akan otomatis dibuat dari NIS.</div>
+    <div class="fg">
+  <label>Email Pribadi (Gmail)</label>
+  <input type="email" id="edit-siswa-email-pribadi"
+    placeholder="contoh@gmail.com" autocomplete="off">
+</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn bo" onclick="closeMov(null,'m-siswa')">Batal</button><button class="btn bp" onclick="tambahSiswa()">Simpan</button></div>
+  </div>
+</div>
+
+<div class="mov" id="m-siswa-edit" onclick="closeMov(event,'m-siswa-edit')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">✏️ Edit Profil Siswa</div><button class="mc" onclick="closeMov(null,'m-siswa-edit')">✕</button></div>
+    <input type="hidden" id="edit-siswa-index">
+    <div style="display:flex;align-items:center;gap:14px;padding:12px;background:var(--gray-50);border-radius:10px;margin-bottom:16px">
+      <div id="edit-siswa-av" style="width:52px;height:52px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;flex-shrink:0">A</div>
+      <div><div id="edit-siswa-nama-display" style="font-size:14px;font-weight:700">—</div><div id="edit-siswa-nis-display" style="font-size:11px;color:var(--gray-400)">NIS: —</div></div>
+    </div>
+    <div class="frow"><div class="fg"><label>Nama Lengkap</label><input type="text" id="edit-siswa-nama"></div><div class="fg"><label>NIS</label><input type="text" id="edit-siswa-nis"></div></div>
+    <div class="frow"><div class="fg"><label>Jenis Kelamin</label><select id="edit-siswa-jk"><option value="P">Perempuan</option><option value="L">Laki-laki</option></select></div><div class="fg"><label>Status</label><select id="edit-siswa-status"><option value="Aktif">Aktif</option><option value="Tidak Aktif">Tidak Aktif</option><option value="Pindah">Pindah</option></select></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn bo" onclick="closeMov(null,'m-siswa-edit')">Batal</button><button class="btn bp" onclick="simpanEditSiswa()">💾 Simpan</button></div>
+  </div>
+</div>
+
+<div class="mov" id="m-guru" onclick="closeMov(event,'m-guru')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">👩‍🏫 Tambah Guru</div><button class="mc" onclick="closeMov(null,'m-guru')">✕</button></div>
+    <div class="frow"><div class="fg"><label>Nama</label><input type="text" id="add-guru-nama"></div><div class="fg"><label>NIP</label><input type="text" id="add-guru-nip"></div></div>
+    <div class="fg"><label>Email</label><input type="email" id="add-guru-email"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn bo" onclick="closeMov(null,'m-guru')">Batal</button><button class="btn bp" onclick="tambahGuru()">Simpan</button></div>
+  </div>
+</div>
+
+<div class="mov" id="m-mapel" onclick="closeMov(event,'m-mapel')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">📚 Tambah Mapel</div><button class="mc" onclick="closeMov(null,'m-mapel')">✕</button></div>
+    <div class="frow"><div class="fg"><label>Nama</label><input type="text" id="add-mapel-nama"></div><div class="fg"><label>Kode</label><input type="text" id="add-mapel-kode"></div></div>
+    <div class="frow"><div class="fg"><label>Guru Pengampu</label><select id="add-mapel-guru"><option>Siti Aminah, S.Pd</option><option>Rudi Hartono, S.H</option><option>Dewi Rahayu, S.Farm</option></select></div><div class="fg"><label>SKS</label><input type="number" id="add-mapel-sks" value="2" min="1" max="6"></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn bo" onclick="closeMov(null,'m-mapel')">Batal</button><button class="btn bp" onclick="tambahMapel()">Simpan</button></div>
+  </div>
+</div>
+
+<div class="mov" id="modal-jadwal" onclick="closeMov(event,'modal-jadwal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mh"><div class="mt">📅 Tambah Jadwal</div><button class="mc" onclick="closeMov(null,'modal-jadwal')">✕</button></div>
+    <div class="frow"><div class="fg"><label>Hari</label><select id="add-jadwal-hari"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jum'at</option><option>Sabtu</option></select></div><div class="fg"><label>Mata Pelajaran</label><select id="add-jadwal-mapel"><option>Matematika</option><option>PKN</option><option>Dasar-Dasar Kefarmasian</option></select></div></div>
+    <div class="frow"><div class="fg"><label>Jam Mulai</label><input type="time" id="add-jadwal-mulai" value="07:00"></div><div class="fg"><label>Jam Selesai</label><input type="time" id="add-jadwal-selesai" value="08:30"></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn bo" onclick="closeMov(null,'modal-jadwal')">Batal</button><button class="btn bp" onclick="tambahJadwal()">Simpan</button></div>
+  </div>
+</div>
+
+<!-- Modal Laporan Detail -->
+<div class="mov" id="m-laporan-detail" onclick="closeMov(event,'m-laporan-detail')">
+  <div class="modal" style="width:680px;max-width:96vw" onclick="event.stopPropagation()">
+    <div class="mh"><div><div class="mt" id="laporan-detail-title">📅 Laporan</div><div style="font-size:11px;color:var(--gray-400);margin-top:2px" id="laporan-detail-sub">—</div></div><button class="mc" onclick="closeMov(null,'m-laporan-detail')">✕</button></div>
+    <div style="padding:16px"><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead id="laporan-detail-thead"></thead><tbody id="laporan-detail-tbody"></tbody></table></div></div>
+  </div>
+</div>
+
+<!-- Modal Logout -->
+<div class="mov" id="modal-logout" onclick="closeLogout()">
+  <div class="ml-box" onclick="event.stopPropagation()">
+    <div class="ml-icon">🚪</div>
+    <h3>Konfirmasi Keluar</h3>
+    <p>Apakah Anda yakin ingin keluar?</p>
+    <div class="ml-actions">
+      <button onclick="closeLogout()" class="btn bo">Batal</button>
+      <button onclick="confirmLogout()" class="btn bd2">Ya, Keluar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Notifikasi Toast -->
+<div class="notif" id="notif"><span id="notif-txt"></span></div>
+
+<!-- ══════════════════════════════════════════
+     LIBRARY EKSTERNAL (CDN)
+     ══════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('6-WYwX6Md4zHmynnD');</script>
+
+<!-- ══════════════════════════════════════════
+     ✅ SEMUA SCRIPT LOKAL DI BAWAH SINI
+     Urutan: data.js dulu, baru yang lain
+     ══════════════════════════════════════════ -->
+<script src="js/script.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/jadwal-guru-mapel.js"></script>
+<script src="js/rekap-laporan.js"></script>
+<script src="js/siswa.js"></script>
+<script src="js/kamera.js"></script>
+
+<!-- ══ HAMBURGER SIDEBAR SCRIPT ══ -->
+<script>
+  function toggleSidebar(sidebarId, overlayId) {
+    const sb = document.getElementById(sidebarId);
+    const ov = document.getElementById(overlayId);
+    if (!sb || !ov) return;
+    sb.classList.toggle('open');
+    ov.classList.toggle('show');
+  }
+
+  function closeSidebar() {
+    document.querySelectorAll('.sidebar.open').forEach(sb => sb.classList.remove('open'));
+    document.querySelectorAll('.sb-overlay.show').forEach(ov => ov.classList.remove('show'));
+  }
+</script>
+
+<!-- ══ FIX: Sinkronisasi label saat halaman load / hard refresh ══ -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var role = document.getElementById('login-role');
+    if (role && typeof switchLoginTab === 'function') {
+      switchLoginTab(role.value);
+    }
+  });
+</script>
+</body>
+</html>
